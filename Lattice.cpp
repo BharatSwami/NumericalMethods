@@ -6,20 +6,22 @@
 #include <iostream>
 
 
-Lattice::Lattice(std::size_t m_latticeSize) {
+Lattice::Lattice(std::size_t latticeSize)
+    : _latticeSize(latticeSize)
+{
 
-    _latticeSize = m_latticeSize;  // change latter multiple functions
 
-    _ptr_origin = static_cast<int*>(
-        _aligned_malloc(_latticeSize*_latticeSize*sizeof(int), alignof(int))
-        );
+    // _ptr_origin = static_cast<int*>(
+    //     _aligned_malloc(_latticeSize*_latticeSize*sizeof(int), alignof(int))
+    //     );
+
+    _ptrOrigin = std::make_unique<TYPE[]>(_latticeSize * _latticeSize);
+
 
     std::cout << "Height " << _latticeSize << std::endl;
 }
 
-Lattice::~Lattice() {
-    _aligned_free(_ptr_origin);
-}
+Lattice::~Lattice() = default;
 
 void Lattice::Grid() {
     // int* ptr_origin = nullptr;

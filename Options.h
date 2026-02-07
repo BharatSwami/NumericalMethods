@@ -13,7 +13,7 @@
 class Options : public Derivatives{
     private:
     public:
-    Options(Assets assets);
+    Options(std::unique_ptr<TYPE[]> assetData, std::size_t assetSize );
     ~Options();
 
     void CallOptions(

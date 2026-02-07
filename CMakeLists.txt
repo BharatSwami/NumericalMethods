@@ -14,7 +14,8 @@ add_library(NumericalMethods STATIC library.cpp
         Derivatives.h
         Assets.h
         Options.cpp
-        Options.h)
+        Options.h
+        pcf.h)
 
 # Build the executable WITHOUT library.cpp
 add_executable(main main.cpp)

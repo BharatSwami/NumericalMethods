@@ -11,5 +11,7 @@ enum class E_ERROR {
     ROUNDING_ERROR,
 };
 
+typedef double TYPE;
+
 
 #endif //DEFINE_H

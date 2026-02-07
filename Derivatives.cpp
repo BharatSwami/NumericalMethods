@@ -7,8 +7,8 @@
 #include <iostream>
 #include <bits/ostream.tcc>
 
-Derivatives::Derivatives(Assets asset)
-    : _assets(asset)
+Derivatives::Derivatives(std::unique_ptr<TYPE[]> assetData, std::size_t assetSize)
+    : Assets(std::move(assetData),assetSize), _assetSize(assetSize)
 {
     std::cout<<"Creating Derivative"<<std::endl;
 }

@@ -7,8 +7,8 @@
 
 
 
-Options::Options(Assets assets)
-    : Derivatives(assets)
+Options::Options(std::unique_ptr<TYPE[]> assetData, std::size_t assetSize )
+    : Derivatives(std::move(assetData), assetSize )
 {
     std::cout<<"Creating Options"<<std::endl;
 }

@@ -4,16 +4,18 @@
 
 #ifndef LATTICE_H
 #define LATTICE_H
-#include <cstddef>
+
+#include "pcf.h"
+#include "Define.h"
 
 
 class Lattice {
 private:
     std::size_t _latticeSize;
-    int * _ptr_origin;
+    std::unique_ptr<TYPE[]> _ptrOrigin;
 
 public:
-    Lattice(std::size_t m_latticeSize);
+    Lattice(std::size_t latticeSize);
     virtual ~Lattice();
 
     void Grid();
@@ -22,12 +24,12 @@ public:
 
 
     // function for extrating value at (i,j)
-    inline int& at(std::size_t i, size_t j) {
-        return _ptr_origin[i*_latticeSize + j];
+    inline const double& at(std::size_t i, size_t j) const {
+        return _ptrOrigin[i*_latticeSize + j];
     }
 
     inline void setValue(std::size_t i, std::size_t j, int val) {
-        _ptr_origin[i*_latticeSize + j] = val;
+        _ptrOrigin[i*_latticeSize + j] = val;
     }
 
 };

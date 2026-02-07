@@ -22,12 +22,13 @@ class Derivatives : public Assets {
      * and then we create a fucntion to extract its value.
      */
 private:
-    Assets _assets;
+
+    std::size_t _assetSize;
+
+
 
     public:
-    Derivatives(
-        Assets asset
-        );
+    Derivatives(std::unique_ptr<TYPE[]> assetData, std::size_t assetSize );
     ~Derivatives();
 
 };
